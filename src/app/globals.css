@@ -1,0 +1,608 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --radius-sm: calc(var(--radius) * 0.75);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.4);
+  --radius-xl: calc(var(--radius) * 2);
+  --font-sans: var(--font-ui), "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --font-heading: var(--font-poppins), "Poppins", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+}
+
+/* ── Light mode tokens ─────────────────────────────────── */
+:root {
+  color-scheme: light;
+  --radius: 0.75rem;
+
+  --background: #f5f6fa;
+  --foreground: #1e272e;
+
+  --card: #ffffff;
+  --card-foreground: #1e272e;
+  --popover: #ffffff;
+  --popover-foreground: #1e272e;
+
+  --primary: #0984e3;
+  --primary-foreground: #ffffff;
+  --secondary: #eaf2fb;
+  --secondary-foreground: #1e272e;
+  --muted: #edf2f7;
+  --muted-foreground: #607080;
+  --accent: #e4fbfb;
+  --accent-foreground: #1e272e;
+  --destructive: #c74444;
+
+  --border: #d6dee7;
+  --input: #d6dee7;
+  --ring: #0984e3;
+
+  /* Sidebar (dark) */
+  --sidebar: #020617;
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-accent: #0f172a;
+  --sidebar-border: #1e293b;
+  --sidebar-muted: #94a3b8;
+
+  /* Status */
+  --status-success: #0f9d74;
+  --status-success-soft: #e7f8f2;
+  --status-danger: #c74444;
+  --status-danger-soft: #fff0f0;
+  --status-warning: #c78a19;
+  --status-warning-soft: #fff5df;
+  --status-info: #0984e3;
+  --status-info-soft: #e8f3fe;
+
+  /* Surfaces */
+  --surface-canvas: #f5f6fa;
+  --surface-subtle: #eef3f8;
+  --surface-card: #ffffff;
+  --surface-card-muted: #f8fafd;
+  --line-soft: #d6dee7;
+  --line-strong: #c2ceda;
+  --text-strong: #1e272e;
+  --text-default: #2d3842;
+  --text-muted: #64707d;
+
+  /* Elevation */
+  --elevation-sm: 0 4px 16px rgba(30, 39, 46, 0.06);
+  --elevation-md: 0 10px 30px rgba(30, 39, 46, 0.08);
+  --elevation-lg: 0 20px 40px rgba(30, 39, 46, 0.1);
+
+  /* Brand */
+  --brand-electric: #0984e3;
+  --brand-night: #1e272e;
+  --brand-cyan: #00cec9;
+  --brand-cloud: #f5f6fa;
+
+  /* Charts */
+  --chart-1: #0984e3;
+  --chart-2: #00cec9;
+  --chart-3: #1e272e;
+  --chart-4: #4f93d8;
+  --chart-5: #6ddcd8;
+
+  /* Motion */
+  --app-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --app-ease-in-out: cubic-bezier(0.45, 0.02, 0.19, 1);
+}
+
+/* ── Dark mode tokens ──────────────────────────────────── */
+.dark {
+  --background: #11181f;
+  --foreground: #f2f7ff;
+  --card: #18222b;
+  --card-foreground: #f2f7ff;
+  --popover: #18222b;
+  --popover-foreground: #f2f7ff;
+  --primary: #3a9dee;
+  --primary-foreground: #ffffff;
+  --secondary: #22313d;
+  --secondary-foreground: #f2f7ff;
+  --muted: #22313d;
+  --muted-foreground: #9db1c5;
+  --accent: #18373b;
+  --accent-foreground: #dbfcfb;
+  --destructive: #f06b6b;
+  --border: #2a3a47;
+  --input: #2a3a47;
+  --ring: #3a9dee;
+  --sidebar: #0b1120;
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-accent: #0f172a;
+  --sidebar-border: #1e293b;
+  --sidebar-muted: #94a3b8;
+
+  --status-success: #34d399;
+  --status-success-soft: #0f2d22;
+  --status-danger: #f87171;
+  --status-danger-soft: #3b1515;
+  --status-warning: #fbbf24;
+  --status-warning-soft: #3b2f10;
+  --status-info: #60a5fa;
+  --status-info-soft: #152540;
+
+  --surface-canvas: #11181f;
+  --surface-subtle: #1a2330;
+  --surface-card: #18222b;
+  --surface-card-muted: #1e2a36;
+  --line-soft: #2a3a47;
+  --line-strong: #3a4e5e;
+  --text-strong: #f2f7ff;
+  --text-default: #c8d6e5;
+  --text-muted: #7f8fa3;
+
+  --chart-1: #60a5fa;
+  --chart-2: #34d399;
+  --chart-3: #c8d6e5;
+  --chart-4: #93bbec;
+  --chart-5: #5eead4;
+}
+
+/* ── Base layer ────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    font-size: clamp(15.1px, 0.05vw + 14.95px, 16.3px);
+  }
+
+  html,
+  body {
+    @apply min-h-full;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01" 1, "cv02" 1, "cv03" 1;
+    line-height: 1.48;
+  }
+}
+
+/* ── Typography utilities ──────────────────────────────── */
+@layer utilities {
+  .type-banner-title {
+    font-family: var(--font-heading);
+    font-size: 1.375rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  .type-banner-subtitle {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    text-wrap: pretty;
+  }
+
+  .type-page-title {
+    font-family: var(--font-heading);
+    font-size: 1.375rem;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  .type-page-subtitle {
+    font-size: 0.95rem;
+    line-height: 1.45;
+    font-weight: 400;
+    text-wrap: pretty;
+  }
+
+  .type-detail-title {
+    font-family: var(--font-heading);
+    font-size: 1.4375rem;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  .type-section-title {
+    font-family: var(--font-heading);
+    font-size: 1.0625rem;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+
+  .type-card-title {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    font-weight: 600;
+  }
+
+  .type-body {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  .type-body-muted {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  .type-label {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    font-weight: 500;
+  }
+
+  .type-caption {
+    font-size: 0.75rem;
+    line-height: 1.35;
+    font-weight: 500;
+  }
+
+  .type-table-head {
+    font-size: 0.76rem;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .type-table-cell {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    font-weight: 400;
+  }
+
+  .type-metric {
+    font-family: var(--font-heading);
+    font-size: 1.625rem;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 48rem) {
+    .type-page-title {
+      font-size: 1.625rem;
+    }
+
+    .type-page-subtitle {
+      font-size: 1rem;
+    }
+
+    .type-detail-title {
+      font-size: 1.7rem;
+    }
+
+    .type-metric {
+      font-size: 1.875rem;
+    }
+  }
+}
+
+/* ── Motion keyframes ──────────────────────────────────── */
+@keyframes app-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes app-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes app-pop-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes app-pop-soft {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes appSectionEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes appCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Motion utilities ──────────────────────────────────── */
+@layer utilities {
+  .motion-enter {
+    animation: app-fade-up 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .motion-enter-fast {
+    animation: app-fade-up 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .motion-fade {
+    animation: app-fade-in 200ms ease-out both;
+  }
+
+  .motion-stagger > * {
+    animation: app-fade-up 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .motion-stagger > *:nth-child(1) {
+    animation-delay: 20ms;
+  }
+  .motion-stagger > *:nth-child(2) {
+    animation-delay: 50ms;
+  }
+  .motion-stagger > *:nth-child(3) {
+    animation-delay: 80ms;
+  }
+  .motion-stagger > *:nth-child(4) {
+    animation-delay: 110ms;
+  }
+  .motion-stagger > *:nth-child(5) {
+    animation-delay: 140ms;
+  }
+  .motion-stagger > *:nth-child(6) {
+    animation-delay: 170ms;
+  }
+
+  .motion-page-shell {
+    animation: app-pop-reveal 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform, opacity;
+  }
+
+  .motion-page-header {
+    animation: app-pop-reveal 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform, opacity;
+  }
+
+  .motion-header-controls {
+    animation: app-pop-soft 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 40ms;
+    will-change: transform, opacity;
+  }
+
+  .motion-page-feedback {
+    animation: app-pop-soft 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 60ms;
+    will-change: transform, opacity;
+  }
+
+  .motion-detail-section {
+    animation: app-pop-reveal 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--motion-delay, 0ms);
+    transform-origin: top left;
+    will-change: transform, opacity;
+  }
+
+  .detail-page-stack > section:nth-of-type(1) {
+    --motion-delay: 40ms;
+  }
+  .detail-page-stack > section:nth-of-type(2) {
+    --motion-delay: 80ms;
+  }
+  .detail-page-stack > section:nth-of-type(3) {
+    --motion-delay: 120ms;
+  }
+  .detail-page-stack > section:nth-of-type(4) {
+    --motion-delay: 160ms;
+  }
+  .detail-page-stack > section:nth-of-type(5) {
+    --motion-delay: 200ms;
+  }
+
+  .detail-page-header__identity > * {
+    animation: app-pop-soft 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform, opacity;
+  }
+  .detail-page-header__identity > *:nth-child(1) {
+    animation-delay: 40ms;
+  }
+  .detail-page-header__identity > *:nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  .detail-page-header__chips > * {
+    animation: app-pop-soft 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform, opacity;
+  }
+  .detail-page-header__chips > *:nth-child(1) {
+    animation-delay: 100ms;
+  }
+  .detail-page-header__chips > *:nth-child(2) {
+    animation-delay: 130ms;
+  }
+  .detail-page-header__chips > *:nth-child(3) {
+    animation-delay: 160ms;
+  }
+
+  .detail-page-header__meta {
+    animation: app-pop-soft 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 120ms;
+    will-change: transform, opacity;
+  }
+}
+
+/* ── App surface classes ───────────────────────────────── */
+.app-shell {
+  background: linear-gradient(180deg, #fbfcfe 0%, #f5f6fa 100%);
+}
+
+.dark .app-shell {
+  background: linear-gradient(180deg, #141c26 0%, #11181f 100%);
+}
+
+.app-panel {
+  background: var(--surface-card);
+  border: 1px solid var(--line-soft);
+  border-radius: 1.1rem;
+  box-shadow: var(--elevation-md);
+  transition:
+    box-shadow 150ms var(--app-ease-out),
+    border-color 150ms var(--app-ease-out);
+}
+
+.app-subtle-panel {
+  background: var(--surface-card);
+  border: 1px solid var(--line-soft);
+  border-radius: 1rem;
+  transition:
+    box-shadow 150ms var(--app-ease-out),
+    border-color 150ms var(--app-ease-out);
+}
+
+.app-toolbar {
+  background: var(--surface-card);
+  border: 1px solid var(--line-soft);
+  border-radius: 1rem;
+  box-shadow: var(--elevation-sm);
+  transition:
+    box-shadow 150ms var(--app-ease-out),
+    border-color 150ms var(--app-ease-out);
+}
+
+.app-hairline {
+  border-color: var(--line-soft);
+}
+
+/* ── Route content entrance ────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .app-route-content > * {
+    opacity: 0;
+    animation: appSectionEnter 200ms var(--app-ease-out) forwards;
+  }
+  .app-route-content > *:nth-child(1) {
+    animation-delay: 20ms;
+  }
+  .app-route-content > *:nth-child(2) {
+    animation-delay: 50ms;
+  }
+  .app-route-content > *:nth-child(3) {
+    animation-delay: 80ms;
+  }
+  .app-route-content > *:nth-child(4) {
+    animation-delay: 110ms;
+  }
+
+  .app-page > * {
+    opacity: 0;
+    animation: appCardEnter 200ms var(--app-ease-out) forwards;
+  }
+  .app-page > *:nth-child(1) {
+    animation-delay: 10ms;
+  }
+  .app-page > *:nth-child(2) {
+    animation-delay: 30ms;
+  }
+  .app-page > *:nth-child(3) {
+    animation-delay: 50ms;
+  }
+  .app-page > *:nth-child(4) {
+    animation-delay: 70ms;
+  }
+  .app-page > *:nth-child(5) {
+    animation-delay: 90ms;
+  }
+  .app-page > *:nth-child(6) {
+    animation-delay: 110ms;
+  }
+}
+
+/* ── Reduced motion ────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .motion-enter,
+  .motion-enter-fast,
+  .motion-fade,
+  .motion-stagger > *,
+  .motion-page-shell,
+  .motion-page-header,
+  .motion-header-controls,
+  .motion-page-feedback,
+  .motion-detail-section,
+  .detail-page-header__identity > *,
+  .detail-page-header__chips > *,
+  .detail-page-header__meta,
+  .app-route-content > *,
+  .app-page > * {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
